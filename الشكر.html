@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شكراً لك</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f4f4f4;
+      padding: 50px;
+      direction: rtl;
+    }
+
+    .checkmark {
+      font-size: 100px;
+      color: green;
+      margin-bottom: 20px;
+      animation: pop 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    h1 {
+      color: green;
+      animation: fadeIn 1s ease-in 0.5s forwards;
+      opacity: 0;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+      animation: fadeIn 1s ease-in 1s forwards;
+      opacity: 0;
+    }
+
+    button {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 8px;
+      margin-top: 30px;
+      transition: background-color 0.3s;
+      animation: fadeIn 1s ease-in 1.5s forwards;
+      opacity: 0;
+    }
+
+    button:hover {
+      background-color: #c0392b;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkmark">&#10004;</div>
+  <h1>شكراً لك على طلبك!</h1>
+  <p>تم تأكيد طلبك بنجاح.</p>
+
+  <button onclick="window.location.href='عطري.html'">العودة للصفحة الرئيسية</button>
+
+</body>
+</html>

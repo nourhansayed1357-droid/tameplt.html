@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قسم الرجال</title>
+  <style>
+    body {
+      background-color: #7da5b8;
+      color: white;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 25px;
+      font-size: 30px;
+    }
+
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      padding: 30px;
+      justify-items: center;
+    }
+
+    .product {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 15px;
+      width: 180px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    img {
+      width: 150px;
+      height: 220px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    .info {
+      margin-top: 10px;
+    }
+
+    .info h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      font-size: 14px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #222;
+      font-size: 0.9em;
+    }
+
+    .discount {
+      color: #ffeb3b;
+      font-weight: bold;
+      font-size: 0.95em;
+    }
+
+    .buy-btn {
+      background-color: #fff;
+      color: #333;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buy-btn:hover {
+      background-color: #333;
+      color: #fff;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 4px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      margin-bottom: 8px;
+    }
+    .back-btn {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background-color: #043e46;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #fff;
+      color: #bcbed3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>عطور رجالية ومزيلات عرق</h1>
+  
+  <div class="product-container" id="products"></div>
+<a href="عطري.html">
+    <button class="back-btn">الرجوع للرئيسية</button>
+  </a>
+  <script>
+    const products = [
+      { name: "عطر أمير العود انتنس عود أو دي بارفان 100مل", price: 778.05, oldPrice: 1504.00, discount: "48%", currency: "جنيه", img: "img/N50559586A_1.avif" },
+      { name: "Unlimited 1 Body spray for Unisex 100 ml", price: 200.00, currency: "جنيه", img: "img/38538d94-42f6-4247-b0c7-57fe08d02cab.avif" },
+      { name: "عطر بخاخ سيليبرات", price: 88.00, oldPrice: 136.80, discount: "35%", currency: "جنيه", img: "img/f7881502-40ad-4024-b9b0-91662cd1fe05.avif" },
+      { name: "جراي بلاك او دو تواليت للرجال - 100مل", price: 715.00, currency: "جنيه", img: "img/N19614914A_1.avif" },
+      { name: "جولييت", price: 591.00, oldPrice: 695.00, discount: "14%", currency: "جنيه", img: "img/e77c5a42-8d45-43f1-b266-b44f8841b20d.avif" },
+      { name: "Dangerous Body spray for Unisex 100 ml", price: 150.00, currency: "جنيه", img: "img/aeddf9dc-1fce-4350-ab4c-de0be79e2d66.avif" },
+      { name: "عطر زخرف هوم EDP", price: 876.00, currency: "جنيه", img: "img/ea19bf79-f71b-4de5-ad40-13dcd7833bdd.avif" },
+      { name: "عطر بيرسيفر 50 مل 50ملليلتر", price: 499.00, oldPrice: 899.00, discount: "44%", currency: "جنيه", img: "img/1c30de0a-32dc-4fc2-8d7b-4816e6f7b145.avif" },
+      { name: "توداي تومورو اولويز عطر للرجال من افون75 مل", price: 580.00, oldPrice: 700.00, discount: "17%", currency: "جنيه", img: "img/3a35f2ec-fc8c-48f3-abbf-c62497f9bb16.avif" },
+      { name: "عطر الشعر بارادايز", price: 150.00, currency: "جنيه", img: "img/الشعر بارادايز.avif" },
+      { name: "بينو سلفستر أوريجينال او دي تواليت رجالي - 125 مللي", price: 850.25, oldPrice: 4250.00, discount: "79%", currency: "جنيه", img: "img/عطر الشعر بارادايز.avif" },
+      { name: "فريشي R183 مستوحي من سترونجر ويذ يو", price: 500.00, currency: "جنيه", img: "img/فريشي.avif" },
+      { name: "نجدية انتنس او ​​دي برفيوم من لطافة", price: 799.00, oldPrice: 1500.00, discount: "46%", currency: "جنيه", img: "img/نجدية.avif" },
+      { name: "عطر كاف من احمد المغربي 100 مل", price: 2099.00, oldPrice: 4799.00, discount: "56%", currency: "جنيه", img: "img/كاف.avif" },
+      { name: "أوريونتال أوديسي او دي بيرفيوم للجنسين", price: 1250.00, oldPrice: 5000.00, discount: "75%", currency: "جنيه", img: "img/أوريونتال.avif" },
+      { name: "نيكتار أوف إيترنيتي او دي بيرفيوم للجنسين", price: 1250.00, oldPrice: 5000.00, discount: "75%", currency: "جنيه", img: "img/نيكتار.avif" },
+      { name: "سوبريم عود او دي تواليت رجالي - 80 مللي", price: 448.50, oldPrice: 1794.00, discount: "75%", currency: "جنيه", img: "img/سوبريم عود.avif" },
+      { name: "ماء تواليت هوب 75ملليلتر", price: 630.00, oldPrice: 714.00, discount: "11%", currency: "جنيه", img: "img/ماء.avif" }
+    ];
+
+    const container = document.getElementById("products");
+
+    products.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <div class="info">
+          <h3>${p.name}</h3>
+          <p class="price">
+            السعر: ${p.price} ${p.currency}
+            ${p.oldPrice ? `<br><span class="old-price">السعر القديم: ${p.oldPrice} ${p.currency}</span>` : ""}
+            ${p.discount ? `<br><span class="discount">خصم ${p.discount}</span>` : ""}
+          </p>
+          <label>الكمية:</label>
+          <input type="number" value="1" min="1" max="1000">
+          <a href="السله.html"><button class="buy-btn">التفاصيل</button></a>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>

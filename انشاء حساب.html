@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: center;
+      background-color: #f8f8f8;
+      padding: 50px;
+    }
+
+    form {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"] {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .gender {
+      margin-top: 10px;
+      text-align: right;
+      width: 90%;
+      margin-right: 5%;
+    }
+
+    input[type="submit"] {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #217dbb;
+    }
+
+    h2 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>إنشاء حساب جديد</h2>
+
+  <form action="about.html" method="post">
+    <input type="text" name="first_name" placeholder="الاسم الأول" required>
+    <input type="text" name="last_name" placeholder="اسم العائلة" required>
+    <input type="password" name="password" placeholder="كلمة المرور" required>
+    <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+    <input type="date" name="birth_date" required>
+    <input type="text" name="number" placeholder="رقم الهاتف" required>
+
+    <div class="gender">
+      <label><input type="radio" name="gender" value="male" required> ذكر</label>
+      <label><input type="radio" name="gender" value="female"> أنثى</label>
+    </div>
+
+    <input type="submit" value="إنشاء الحساب">
+  </form>
+
+</body>
+</html>

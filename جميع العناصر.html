@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المنتجات</title>
+  <style>
+    body {
+      background-color: #b9b9c2;
+      color: white;
+      font-family: "Cairo", Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { margin-bottom: 20px; }
+    #cart-total {
+      background-color: #5c4b8a;
+      color: white;
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 10px;
+      font-size: 1.1em;
+      margin-bottom: 30px;
+    }
+    .products-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+    .product {
+      background-color: #a6a6b1;
+      border-radius: 10px;
+      padding: 15px;
+      width: 200px;
+      text-align: center;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .product:hover {
+      transform: scale(1.05);
+      background-color: #8f8fa0;
+    }
+    .product img {
+      border-radius: 10px;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .info h3 { margin: 10px 0 5px; font-size: 1.1em; }
+    .price {
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #fff;
+      line-height: 1.6;
+    }
+    .old-price { text-decoration: line-through; color: #222; font-size: 0.9em; }
+    .discount { color: #ffeb3b; font-weight: bold; font-size: 0.95em; }
+    label { font-size: 0.9em; }
+    input[type="number"] {
+      width: 60px; padding: 3px; text-align: center;
+      margin: 5px 0; border-radius: 5px; border: none;
+    }
+    .buy-btn {
+      background-color: #5c4b8a; color: white; border: none;
+      padding: 8px 15px; border-radius: 5px; cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .buy-btn:hover { background-color: #3b2f61; }
+  </style>
+</head>
+<body>
+  <h1>كل المنتجات</h1>
+  <div id="cart-total">إجمالي المنتجات: <span id="total-count">0</span></div>
+  <div class="products-container" id="products-container"></div>
+
+  <script>
+    const products = [
+      {name: "سوفينير ديزرت روز EDP 100 ملليلتر",price: 1453.15,oldPrice: 2458.00,discount: "40%",currency: "جنيه",img: "img/سوفينير.avif"},
+      {name: "عطر دايلان بلو EDP للنساء 100ملليلتر",price: 5000.00 ,currency: "جنيه",img: "img/دايلان.avif"},
+      {name: "عطرعودأندروز من احمد المغربي 60 مل",price: 3699.00 ,oldPrice: 6299.00,discount: "41%",currency: "جنيه",img: "img/عودأندروز.avif"},
+      {name: "AFNAN Historic Doria Unisex Eau de Parfum, 100 ML",price:1781.60 ,oldPrice:1993.00 ,discount: "10%",currency: "جنيه",img: "img/Parfum.avif"},
+      {name: "ماء عطر فيلفت عود 100ملليلتر",price: 840.75 ,oldPrice:1489.00 ,discount: "10%",currency: "جنيه",img: "img/N23282655A_1.avif"},
+      {name: "ماء الذهب | مينوركا | أو دو بارفان | عطر رجالي ثابت يدوم طويلاً وبرائحة راقية | 75 مل | للرجال الذين يجسدون",price:1250.00 ,currency:"جنيه" ,img: "img/N45400122A_1.avif"},
+      {name: "Hot Stiletto Inspired by Carolina Herrera's Good Girl For Her -EDT",price: 795.00 ,currency: "جنيه",img: "img/ea19bf79-f71b-4de5-ad40-13dcd7833bdd.avif"},
+      {name: "ايفا سكين كير سينسز معطر الجسم –لاف تيل - 240 مل",price: 169.00,oldPrice: 195.00 ,discount: "13%",currency: "جنيه",img: "img/dc1f923c-506b-46dc-8c8d-a308e700c24b.avif"},
+      {name: "عطر للجسم برائحه الفانيليا خالي من الكحول 100 مل",price:350.00 ,oldPrice:550.00 ,discount: "36%",currency: "جنيه",img: "img/fb4d95ea-b640-430a-9a12-aee1a4a4562a.avif"},
+      {name: "Avon Far Away Splendoria Eau de Parfum for Women - 50ml",price:540.00 ,oldPrice:650.00 ,discount: "16%",currency: "جنيه",img: "img/89cfc83d-fec5-4222-b329-9c020fb9f4cb.avif"},
+      {name: "WASHWASHA BODY SPRAY FOR UNISEX 250 ML",price:223.00 ,oldPrice:238.00 ,discount: "6%",currency: "جنيه",img: "img/4bf78420-cabe-4189-bd98-25dd89fd0ad3.avif"},
+      {name: "Head Turner Perfume",price:712.00 ,currency: "جنيه",img: "img/608f039c-fcc4-4746-bdb7-45c8afd27587.avif"},
+      {name: "عطر اكلير من لطافة اي دو بيرفيوم للجنسين ( مستوحي من بلانكو لاتيه ) - 100 مل",price:1376.00 ,oldPrice:3000.00 ,discount: "54%",currency: "جنيه",img: "img/bea6d283-da00-4308-9f6f-790dc4da1460.avif"},
+      {name: "عطر لا في إيه بيل EDP 100ملليلتر",price:6634.20 ,oldPrice:8452.00 ,discount: "21%",currency: "جنيه",img: "img/deee3d16-845b-4c47-9aa6-17c2426da624.avif"},
+      {name: "أرابيا هيا عطر نسائي 100 مل",price:925.00 ,oldPrice: 1200.00 ,discount: "22%",currency: "جنيه",img: "img/866c66a4-9d5c-4a96-be98-19730bdebd0d.avif"},
+      {name: "ماء عطر يارا 100ملليلتر",price:944.20  ,oldPrice: 1427.00,discount: "33%",currency: "جنيه",img: "img/97a92f5e-f37e-4742-86fc-edb16678e795.avif"},
+      {name: "Gatsby's Spice Inspired by TF Black Orchid Unisex EDT",price: 485.00 ,oldPrice:  795.00,discount: "38%",currency: "جنيه",img: "img/52c0230b-52ca-4628-a89b-61897380575e.avif"},
+      {name:"بخاخ معطر للجسم برائحة الفانيليا وجوز الهند 253ملليلتر",price:159.00  ,oldPrice:199.00  ,discount: "20%",currency: "جنيه",img: "img/N46399875A_1.avif"},
+      {name: "عطر أمير العود انتنس عود أو دي بارفان 100ملليلتر",price:778.05 ,oldPrice:1504.00 ,discount: "48%",currency: "جنيه",img: "img/N50559586A_1.avif"},
+      {name: "Unlimited 1 Body spray for Unisex 100 ml",price:200.00  ,currency: "جنيه",img: "img/38538d94-42f6-4247-b0c7-57fe08d02cab.avif"},
+      {name: "عطر بخاخ سيليبرات",price:88.00 ,oldPrice:136.80 ,discount: "35%",currency: "جنيه",img: "img/f7881502-40ad-4024-b9b0-91662cd1fe05.avif"},
+      {name: "جراي بلاك او دو تواليت للرجال - 100مل",price: 715.00,currency: "جنيه",img: "img/N19614914A_1.avif"},
+      {name: "جولييت",price:591.00 ,oldPrice:695.00 ,discount: "14%",currency: "جنيه",img: "img/e77c5a42-8d45-43f1-b266-b44f8841b20d.avif"},
+      {name: "Dangerous Body spray for Unisex 100 ml",price:150.00  ,currency: "جنيه",img: "img/aeddf9dc-1fce-4350-ab4c-de0be79e2d66.avif"},
+      {name: "عطر زخرف هوم EDP",price: 876.00,currency: "جنيه",img: "img/ea19bf79-f71b-4de5-ad40-13dcd7833bdd.avif"},
+      {name: "عطر بيرسيفر 50 مل 50ملليلتر",price:499.00  ,oldPrice: 899.00 ,discount: "44%",currency: "جنيه",img: "img/1c30de0a-32dc-4fc2-8d7b-4816e6f7b145.avif"},
+      {name: "توداي تومورو اولويز عطر للرجال من افون75 مل",price:580.00  ,oldPrice:700.00  ,discount: "17%",currency: "جنيه",img: "img/3a35f2ec-fc8c-48f3-abbf-c62497f9bb16.avif"},
+      {name: "عطر الشعر بارادايز",price:150.00 ,currency: "جنيه",img: "img/الشعر بارادايز.avif"},
+      {name: "بينو سلفستر أوريجينال او دي تواليت رجالي - 125 مللي",price:850.25 ,oldPrice:425.00 ,discount: "79%",currency: "جنيه",img: "img/عطر الشعر بارادايز.avif"},
+      {name: "فريشي R183 مستوحي من سترونجر ويذ يو-او دي برفيام 50مل",price:5000.00 ,currency: "جنيه",img: "img/فريشي.avif"},
+      {name: "نجدية انتنس او ​​دي برفيوم من لطافة للرجال ( مستوحي من عطر جان بول لا بيو بردايس جاردن ) -",price:799.00 ,oldPrice: 1500.00,discount: "46%",currency: "جنيه",img: "img/نجدية.avif"},
+      {name: "عطر كاف من احمد المغربي 100 مل",price: 2099.00,oldPrice:4799.00 ,discount: "56%",currency: "جنيه",img: "img/كاف.avif"},
+      {name: "أوريونتال أوديسي او دي بيرفيوم للجنسين - 100 مللي",price: 1250.00,oldPrice: 5000.00,discount: "75%",currency: "جنيه",img: "img/أوريونتال.avif"},
+      {name: "نيكتار أوف إيترنيتي او دي بيرفيوم للجنسين - 100 مللي",price: 1250.00,oldPrice: 5000.00,discount: "75%",currency: "جنيه",img: "img/نيكتار.avif"},
+      {name: "سوبريم عود او دي تواليت رجالي - 80 مللي",price:448.50 ,oldPrice: 1794.00 ,discount: "75%",currency: "جنيه",img: "img/سوبريم عود.avif"},
+      {name: "ماء تواليت هوب 75ملليلتر",price:630.00  ,oldPrice: 714.00,discount: "11%",currency: "جنيه",img: "img/ماء.avif"}
+    ];
+
+    const container = document.getElementById("products-container");
+    const totalCountElement = document.getElementById("total-count");
+    let totalCount = 0;
+
+    // إنشاء المنتجات
+    products.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <div class="info">
+          <h3>${p.name}</h3>
+          <p class="price">
+            السعر: ${p.price} ${p.currency}
+            ${p.oldPrice ? `<br><span class='old-price'>السعر القديم: ${p.oldPrice} ${p.currency}</span>` : ""}
+            ${p.discount ? `<br><span class='discount'>خصم ${p.discount}</span>` : ""}
+          </p>
+          <label>الكمية:</label>
+          <input type="number" class="qty" value="1" min="1" max="1000">
+          <br>
+          <button class="buy-btn">طلب المنتج</button>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+
+    function updateTotal() {
+      const inputs = document.querySelectorAll(".qty");
+      totalCount = 0;
+      inputs.forEach(input => {
+        totalCount += parseInt(input.value) || 0;
+      });
+      totalCountElement.textContent = totalCount;
+    }
+
+    document.addEventListener("input", e => {
+      if (e.target.classList.contains("qty")) updateTotal();
+    });
+
+    document.addEventListener("click", e => {
+      if (e.target.classList.contains("buy-btn")) {
+        const productDiv = e.target.closest(".product");
+        const name = productDiv.querySelector("h3").textContent;
+        const price = productDiv.querySelector(".price").textContent.match(/\d+(\.\d+)?/)[0];
+        const img = productDiv.querySelector("img").src;
+        const qty = productDiv.querySelector(".qty").value;
+
+        // حفظ المنتج في localStorage
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name, price, img, qty });
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert("✅ تم إضافة المنتج إلى السلة!");
+        window.location.href = "السله.html";
+      }
+    });
+
+    updateTotal();
+  </script>
+</body>
+</html>

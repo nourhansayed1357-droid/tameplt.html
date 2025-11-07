@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قسم النساء - عطور حريمي</title>
+  <style>
+    body {
+      background-color: #b84d8a;
+      color: white;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 25px;
+      font-size: 30px;
+    }
+
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      padding: 30px;
+      justify-items: center;
+    }
+
+    .product {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 15px;
+      width: 180px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    img {
+      width: 150px;
+      height: 220px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    .info {
+      margin-top: 10px;
+    }
+
+    .info h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #ddd;
+      font-size: 0.9em;
+    }
+
+    .discount {
+      color: #ffeb3b;
+      font-weight: bold;
+    }
+
+    .buy-btn {
+      background-color: #fff;
+      color: #333;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buy-btn:hover {
+      background-color: #333;
+      color: #fff;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 4px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      margin-bottom: 8px;
+    }
+
+    .back-btn {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background-color: #ffaad4;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #fff;
+      color: #b84d8a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>عطور وبدي اسبلاش حريمي</h1>
+
+  <div class="product-container" id="productContainer"></div>
+
+  <a href="عطري.html">
+    <button class="back-btn">الرجوع للرئيسية</button>
+  </a>
+
+  <script>
+    const products = [
+      {name: "سوفينير ديزرت روز EDP 100ملليلتر", price: 1453.15, oldPrice: 2458.00, discount: "40%", currency: "جنيه", img: "img/سوفينير.avif"},
+      {name: "عطر دايلان بلو EDP للنساء 100ملليلتر", price: 5000.00, currency: "جنيه", img: "img/دايلان.avif"},
+      {name: "عطر عود أندروز من احمد المغربي 60 مل", price: 3699.00, oldPrice: 6299.00, discount: "41%", currency: "جنيه", img: "img/عودأندروز.avif"},
+      {name: "AFNAN Historic Doria Unisex Eau de Parfum, 100 ML", price: 1781.60, oldPrice: 1993.00, discount: "10%", currency: "جنيه", img: "img/Parfum.avif"},
+      {name: "ماء عطر فيلفت عود 100ملليلتر", price: 840.75, oldPrice: 1489.00, discount: "43%", currency: "جنيه", img: "img/N23282655A_1.avif"},
+      {name: "ماء الذهب | مينوركا | أو دو بارفان", price: 1250.00, currency: "جنيه", img: "img/N45400122A_1.avif"},
+      {name: "Hot Stiletto Inspired by Carolina Herrera's Good Girl For Her -EDT", price: 795.00, currency: "جنيه", img: "img/ea19bf79-f71b-4de5-ad40-13dcd7833bdd.avif"},
+      {name: "ايفا سكين كير سينسز معطر الجسم –لاف تيل - 240 مل", price: 169.00, oldPrice: 195.00, discount: "13%", currency: "جنيه", img: "img/dc1f923c-506b-46dc-8c8d-a308e700c24b.avif"},
+      {name: "عطر للجسم برائحة اللافندر والفانيليا خالي من الكحول 100 مل", price: 350.00, oldPrice: 550.00, discount: "36%", currency: "جنيه", img: "img/fb4d95ea-b640-430a-9a12-aee1a4a4562a.avif"},
+      {name: "Avon Far Away Splendoria Eau de Parfum for Women - 50ml", price: 540.00, oldPrice: 650.00, discount: "16%", currency: "جنيه", img: "img/89cfc83d-fec5-4222-b329-9c020fb9f4cb.avif"},
+      {name: "WASHWASHA BODY SPRAY FOR UNISEX 250 ML", price: 223.00, oldPrice: 238.00, discount: "6%", currency: "جنيه", img: "img/4bf78420-cabe-4189-bd98-25dd89fd0ad3.avif"},
+      {name: "Head Turner Perfume", price: 712.00, currency: "جنيه", img: "img/608f039c-fcc4-4746-bdb7-45c8afd27587.avif"},
+      {name: "عطر اكلير من لطافة اي دو بيرفيوم للجنسين", price: 1376.00, oldPrice: 3000.00, discount: "54%", currency: "جنيه", img: "img/bea6d283-da00-4308-9f6f-790dc4da1460.avif"},
+      {name: "عطر لا في إيه بيل EDP 100ملليلتر", price: 6634.20, oldPrice: 8452.00, discount: "21%", currency: "جنيه", img: "img/deee3d16-845b-4c47-9aa6-17c2426da624.avif"},
+      {name: "أرابيا هيا عطر نسائي 100 مل", price: 925.00, oldPrice: 1200.00, discount: "22%", currency: "جنيه", img: "img/866c66a4-9d5c-4a96-be98-19730bdebd0d.avif"},
+      {name: "ماء عطر يارا 100ملليلتر", price: 944.20, oldPrice: 1427.00, discount: "33%", currency: "جنيه", img: "img/97a92f5e-f37e-4742-86fc-edb16678e795.avif"},
+      {name: "Gatsby's Spice Inspired by TF Black Orchid Unisex EDT", price: 485.00, oldPrice: 795.00, discount: "38%", currency: "جنيه", img: "img/52c0230b-52ca-4628-a89b-61897380575e.avif"},
+      {name: "بخاخ معطر للجسم برائحة الفانيليا وجوز الهند 253ملليلتر", price: 159.00, oldPrice: 199.00, discount: "20%", currency: "جنيه", img: "img/N46399875A_1.avif"}
+    ];
+
+    const container = document.getElementById("productContainer");
+
+    products.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <div class="info">
+          <h3>${p.name}</h3>
+          <p class="price">
+            السعر: ${p.price} ${p.currency}
+            ${p.oldPrice ? `<br><span class="old-price">السعر القديم: ${p.oldPrice} ${p.currency}</span>` : ""}
+            ${p.discount ? `<br><span class="discount">خصم ${p.discount}</span>` : ""}
+          </p>
+          <label>الكمية:</label>
+          <input type="number" value="1" min="1" max="1000">
+          <a href="تفاصيل حريمي.html"><button class="buy-btn">التفاصيل</button></a>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  </script>
+
+</body>
+</html>

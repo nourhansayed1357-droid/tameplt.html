@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بيانات الشحن</title>
+  <style>
+    body {
+      background-color: #b9b9c2;
+      color: white;
+      font-family: "Cairo", sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    form {
+      background-color: white;
+      color: #333;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      text-align: right;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: "Cairo", sans-serif;
+    }
+
+    button {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    #total {
+      font-size: 18px;
+      color: #222;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>بيانات الشحن</h1>
+
+  <form id="info-form">
+    <label>الاسم الكامل:</label>
+    <input type="text" id="name" required>
+
+    <label>العنوان:</label>
+    <input type="text" id="address" required>
+
+    <label>رقم الموبايل:</label>
+    <input type="tel" id="phone" required>
+
+    <p id="total"></p>
+
+    <button type="submit">تأكيد الطلب</button>
+  </form>
+
+  <script>
+  
+  // عند تأكيد الطلب
+  document.getElementById("info-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !address || !phone) {
+      alert("⚠️ من فضلك أكمل جميع البيانات قبل تأكيد الطلب.");
+      return;
+    }
+
+    // رسالة نجاح
+    alert(` تم تأكيد الطلب بنجاح يا ${name}!`);
+
+    // حذف بيانات السلة
+    localStorage.removeItem("cart");
+    localStorage.removeItem("totalPrice");
+
+    // الانتقال إلى صفحة الشكر
+    window.location.href = "الشكر.html";
+  });
+</script>
+
+</body>
+</html>

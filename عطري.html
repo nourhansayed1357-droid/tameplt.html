@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شريط التنقل</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Cairo", Arial, sans-serif;
+            background-color: #fdfdfd;
+        }
+
+        nav {
+            background-color: #d3abd1;
+            overflow: hidden;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            float: right;
+        }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #111;
+        }
+
+        .products {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #f7f0fc;
+        }
+
+        .products h1 {
+            color: #5a2a5a;
+            margin-bottom: 10px;
+        }
+
+        .products p {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .products img {
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        .categories {
+            text-align: center;
+            padding: 30px 0;
+            background-color: #f2e6f7;
+        }
+
+        .categories img {
+            margin: 15px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .categories img:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #d3abd1;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .footer-section h4,
+        .footer-section h6 {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style-type: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 5px;
+        }
+
+        .social-iction a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-iction a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- شريط التنقل -->
+    <nav>
+        <ul>
+            <li><a href="السله.html">السلة</a></li>
+            <li><a href="تسجيل الدخول.html">تسجيل الدخول</a></li>
+            <li><a href="انشاء حساب.html">إنشاء حساب</a></li>
+            <li><a href="المساعده.html">المساعدة</a></li>
+            <li><a href="عطري.html">الرئيسية</a></li>
+        </ul>
+    </nav>
+
+    <!-- قسم الترحيب -->
+    <section class="products">
+        <h1>مرحباً بكم في متجرنا</h1>
+        <p>أكبر وأفخم مجموعة من العطور مع عطري</p>
+                <img src="img/برفيوم.avif" alt="عطر 2" height="200">
+
+        <img src="img/9bf88210-1789-4a7f-8890-47a76d703a11.avif" alt="عطر 2" height="200">
+        <div><a href="#" style="color:#5a2a5a; text-decoration:none; font-weight:bold;">احجز واشتري حالاً مع عطري</a></div>
+    </section>
+
+    <!-- التصنيفات -->
+    <section class="categories">
+        <table align ="center">
+            <tr>
+                <td>
+                    <a href="للرجال.html">
+                        <img src="img/31f56b8e-cb9e-4870-9527-4de7b38800ad.avif" alt="عطور رجالية" height="150">
+                    </a>
+                </td>
+                <td>
+                    <a href="للنساء.html">
+                        <img src="img/931f29b0-81b9-47bf-a952-2ea1bff418e8.avif" alt="عطور نسائية" height="150">
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <p>نوفر جميع الخدمات والأسعار</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>طلباتك</h4>
+                <ul>
+                    <li><a href="التواصل .html" style="color:white;">اتصل بنا</a></li>
+                    <li><a href="المنتجات.html" style="color:white;">العروض</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h6>تابعنا</h6>
+                <div class="social-iction">
+                    <a href="#">فيسبوك</a><br>
+                    <a href="#">إنستجرام</a><br>
+                    <a href="#">تويتر</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
